@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ym-bg: #f8fafc;
+  --ym-surface: #ffffff;
+  --ym-border: #e2e8f0;
+  --ym-text: #0f172a;
+  --ym-muted: #64748b;
+  --ym-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+}
+
+.dark {
+  --ym-bg: #020617;
+  --ym-surface: #0f172a;
+  --ym-border: #1e293b;
+  --ym-text: #f8fafc;
+  --ym-muted: #94a3b8;
+  --ym-shadow: 0 4px 12px 0 rgb(0 0 0 / 0.35);
+}
+
+@layer base {
+  body {
+    background-color: var(--ym-bg);
+    color: var(--ym-text);
+    @apply font-sans antialiased transition-colors duration-200;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
